@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel"><h1>Delete "{{ c.title }}"?</h1><p>This can't be undone.</p><form method="post">{% csrf_token %}<button class="btn btn-danger">Delete complaint</button> <a href="{% url 'detail' c.pk %}">Keep it</a></form></div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="street">
+<div class="intro"><h1>Fix your street.</h1><p class="lead">Tap a problem in the scene to report it.</p></div>
+<svg viewBox="0 0 800 340">
+<circle cx="700" cy="45" r="24" fill="#f4f1c9"/>
+<g fill="#22375e"><path d="M0 220V110h90v40h70V80h100v140zM420 220V120h80V90h90v130zM640 220v-90h160v90z"/></g>
+<g fill="#ffc533"><path d="M20 130h14v18H20zM185 105h14v18h-14zM225 150h14v18h-14zM520 115h14v18h-14zM690 155h14v18h-14z"/></g>
+<rect y="220" width="800" height="120" fill="#3a424d"/><path d="M0 285H800" stroke="#ffc533" stroke-width="6" stroke-dasharray="40 30"/>
+<a class="spot lamp" href="{% url 'new' %}" aria-label="Report a broken streetlight"><path class="beam" d="M370 75L300 250h140z" fill="#ffe27a"/><path d="M320 250V65h50v12" stroke="#aab6c8" stroke-width="7" fill="none"/><rect class="tag" x="250" y="25" width="140" height="30" rx="6"/><text x="265" y="46">Streetlight</text></a>
+<a class="spot" href="{% url 'new' %}" aria-label="Report garbage"><path d="M600 250q5-45 35-35q30-25 45 10q35 0 30 25z" fill="#8a9a6b"/><rect class="tag" x="600" y="170" width="110" height="30" rx="6"/><text x="617" y="191">Garbage</text></a>
+<a class="spot" href="{% url 'new' %}" aria-label="Report a pothole"><path d="M130 310q10-25 60-18q50-12 65 15q-20 22-70 16q-45 5-55-13z" fill="#10151c"/><rect class="tag" x="140" y="245" width="105" height="30" rx="6"/><text x="158" y="266">Pothole</text></a>
+</svg></section>
+<div class="row g-3 mb-4">{% for label, n in counts %}<div class="col-4"><div class="panel"><div class="h1">{{ n }}</div>{{ label }}</div></div>{% endfor %}</div>
+<h2 class="h4">Latest reports</h2><div class="row g-3">{% for c in latest %}{% include "card.html" %}{% empty %}<p>No reports yet. Tap a problem in the scene to add the first one.</p>{% endfor %}</div>
+{% endblock %}

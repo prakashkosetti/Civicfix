@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel mb-3"><h1>{{ c.title }}</h1><p>{{ c.category }}, {{ c.location }}. Priority: {{ c.get_priority_display }}. Status: <b>{{ c.get_status_display }}</b></p><p>{{ c.description|linebreaksbr }}</p>
+{% if c.photo %}<img src="{{ c.photo.url }}" width="420" alt="Photo of the problem">{% endif %}
+<form method="post" action="{% url 'support' c.pk %}" class="my-3">{% csrf_token %}<button class="btn btn-signal">This affects me too ({{ c.supporters.count }})</button></form>
+{% if c.user == user and c.status == "pending" %}<a class="btn btn-outline-dark" href="{% url 'edit' c.pk %}">Edit</a> <a class="btn btn-outline-danger" href="{% url 'delete' c.pk %}">Delete</a>{% endif %}</div>
+<div class="panel"><h2 class="h4">History</h2><ul>{% for u in c.updates.all %}<li>{{ u.created_at|date:"d M Y" }}: {{ u.get_status_display }}. {{ u.remark }}</li>{% empty %}<li>No updates yet.</li>{% endfor %}</ul>
+{% if user.is_staff %}<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Update status</button></form>{% endif %}</div>
+{% endblock %}

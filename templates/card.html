@@ -1,0 +1,1 @@
+<div class="col-md-4"><a class="item {{ c.status }}" href="{% url 'detail' c.pk %}"><h2 class="h5">{{ c.title }}</h2><p class="mb-1">{{ c.location }}</p><small>{{ c.category }}</small><br><span class="stamp">{{ c.get_status_display }}</span></a></div>

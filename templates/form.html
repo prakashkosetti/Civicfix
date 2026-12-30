@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel mx-auto" style="max-width:640px"><h1>{{ heading }}</h1><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}
+{% if show_map %}<p>Click the map to mark the spot.</p><div id="map" style="height:280px" class="mb-3"></div>{% endif %}<button class="btn btn-primary">{{ action }}</button></form></div>
+<script>document.querySelectorAll("main input:not([type=hidden]):not([type=checkbox]),main textarea,main select").forEach(e=>e.classList.add("form-control"));
+if(document.getElementById("map")){const lat=document.getElementById("id_latitude"),lng=document.getElementById("id_longitude");
+const map=L.map("map").setView([17.385,78.4867],12);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors"}).addTo(map);
+let pin=lat.value?L.marker([lat.value,lng.value]).addTo(map):null;if(pin)map.setView(pin.getLatLng(),16);
+map.on("click",e=>{if(pin)pin.remove();pin=L.marker(e.latlng).addTo(map);lat.value=e.latlng.lat;lng.value=e.latlng.lng;});}</script>
+{% endblock %}

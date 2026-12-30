@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1><a class="btn btn-primary mb-3" href="{% url 'export' %}">Download CSV</a>
+<div class="row g-3 mb-3">{% for label, n in counts %}<div class="col-4"><div class="panel"><div class="h2">{{ n }}</div>{{ label }}</div></div>{% endfor %}</div>
+<div class="panel mb-3">{% for x in categories %}<div>{{ x }} ({{ x.n }})</div><div class="progress mb-2"><div class="progress-bar" style="width:{% widthratio x.n total 100 %}%;background:var(--teal)"></div></div>{% endfor %}</div>
+<div id="map" style="height:380px"></div>{{ points|json_script:"points" }}
+<script>const map=L.map("map").setView([17.385,78.4867],11);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors"}).addTo(map);
+JSON.parse(document.getElementById("points").textContent).forEach(p=>{const s=document.createElement("span");s.textContent=p.title;L.marker([p.latitude,p.longitude]).addTo(map).bindPopup(s);});</script>
+{% endblock %}
