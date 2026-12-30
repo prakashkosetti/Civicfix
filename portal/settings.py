@@ -19,3 +19,15 @@ LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "home"
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+
+import os
+import dj_database_url
+SECRET_KEY = os.environ.get("SECRET_KEY", SECRET_KEY)
+DEBUG = "RENDER" not in os.environ
+if "RENDER" in os.environ:
+    ALLOWED_HOSTS = [os.environ["RENDER_EXTERNAL_HOSTNAME"]]
+    DATABASES = {"default": dj_database_url.config()}
+STATIC_ROOT = BASE_DIR / "staticfiles"
+MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
